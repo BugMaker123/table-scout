@@ -558,10 +558,11 @@ $('row-delete').onclick=()=>{
   setStatus('已删除第 '+(idx+1)+' 条记录');
 };
 
-$('fields').oninput=()=>{
-  rules=[];
-  renderRules();
-  if(records.length)render();
+$('fields').onkeydown=e=>{
+  if(e.key==='Enter' && !e.shiftKey){
+    e.preventDefault();
+    if(records.length) $('ai').click();
+  }
 };
 
 async function collect(mode, tab, manualPager=null, resume=false){
@@ -754,7 +755,7 @@ async function collect(mode, tab, manualPager=null, resume=false){
       }
     }
     endedNaturally=!abort.signal.aborted && (!reason || /最后一页|已到底/.test(reason));
-    if(!mode && records.length && !$('fields').value.trim()){
+    if(!mode && records.length){
       if(hasAiConfig() && !rules.length){
         try{
           await applyAiFieldMapping();
@@ -948,12 +949,33 @@ function exportCsvRows(rows, filename){
   setStatus('CSV 文件已生成并开始下载');
 }
 
+function splitOversizedColumns(rows, limit=32000){
+  const [header,...body]=rows;
+  const colChunks=header.map((_,c)=>body.reduce((m,r)=>Math.max(m,Math.ceil(String(r[c]||'').length/limit)),1));
+  if(colChunks.every(n=>n<=1)) return rows;
+  const nextHeader=[];
+  header.forEach((h,c)=>{
+    nextHeader.push(h);
+    for(let k=1;k<colChunks[c];k++) nextHeader.push(`${h}_续${k}`);
+  });
+  const nextBody=body.map(r=>{
+    const out=[];
+    header.forEach((_,c)=>{
+      const s=String(r[c]||'');
+      for(let k=0;k<colChunks[c];k++) out.push(s.slice(k*limit,(k+1)*limit));
+    });
+    return out;
+  });
+  return [nextHeader,...nextBody];
+}
+
 function exportXlsxRows(rows, filename){
   if(rows.length<2) throw Error('没有可导出的记录');
+  const safeRows=splitOversizedColumns(rows);
   const book=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet(rows),'网页提表');
+  XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet(safeRows),'网页提表');
   XLSX.writeFile(book,filename);
-  setStatus('Excel 文件已生成并开始下载');
+  setStatus(safeRows[0].length>rows[0].length?'Excel 已生成（超长列已自动分列续写）':'Excel 文件已生成并开始下载');
 }
 
 async function exportSheetsRows(allRows){
