@@ -1542,6 +1542,82 @@ textarea {
   width: 86px;
 }
 
+.btn-reset-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid #fecaca;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.btn-reset-pill:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.advisor-card {
+  padding: 10px 13px;
+}
+
+.advisor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.advisor-prompt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.advisor-result {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.advisor-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.advisor-summary {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.advisor-steps {
+  margin: 0 0 9px;
+  padding-left: 18px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.advisor-steps li + li {
+  margin-top: 3px;
+}
+
+.btn-block-sm {
+  width: 100%;
+}
+
 @media (max-width: 360px) {
   .workspace {
     padding: 10px;

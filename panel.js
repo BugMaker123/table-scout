@@ -1,5 +1,5 @@
 import {$,button,setStatus,current,run,settings,ai,hasAiConfig,download,sheets} from './common.js';
-import {pick,extract,pageDigest,readRowDetailText} from './extract.js';
+import {pick,extract,pageDigest,readRowDetailText,inspectPageProfile} from './extract.js';
 
 // 顶级 Tab 切换
 function switchTab(name){
@@ -228,6 +228,7 @@ $('reset-all').onclick=async()=>{
   $('ai-table-prompt').value='';
   $('ai-clean-prompt').value='';
   $('page-param').value='';
+  $('advisor-result').hidden=true;
   syncSampleBadge();
   syncPagerBadge();
   renderRules();
@@ -854,6 +855,39 @@ async function applyAiFieldMapping(){
   render();
   setStatus('AI 已匹配 '+valid.length+' 个字段');
 }
+
+$('advisor-close').onclick=()=>{$('advisor-result').hidden=true;};
+
+button('diagnose-page',async()=>{
+  const tab=await current();
+  $('source').textContent=tab.title||tab.url||'当前网页';
+  setStatus('AI 正在诊断当前网页结构…',{working:true});
+  const profile=await run(tab,inspectPageProfile);
+  if(!profile) throw Error('未能读取当前网页信息');
+  const prompt=[
+    '你是网页数据采集顾问。请根据当前页面结构特征(profile)判断是否可提取，并给出简洁专业的操作建议与步骤。',
+    '只输出 JSON 对象，格式严格为：',
+    '{"extractable":true,"verdict":"简短结论如：可提取 · 推荐翻页采集","recommendedTab":"collect或ai-table","collectMode":"next或scroll","enableDetail":false,"summary":"1-2句通俗易懂的页面诊断说明","steps":["步骤1","步骤2","步骤3"]}',
+    '约束与原则：',
+    '1. summary 和 steps 中必须全部使用插件界面上的中文按钮名（如「智能采表」「AI 制表」「识别当前页」「点选样本」「翻页采集」「滚动加载」「点选下一页」「AI 识别字段」「同步采集查看/编辑详情」），绝对不要输出 scroll、next、collect、ai-table 等英文代码词，也不要机械播报 DOM 表格个数。',
+    '2. 若有明显表格(tableCount>0 且 maxTableRows>=2)或重复卡片列表(maxCardCount>=3)，recommendedTab 为 "collect"；有分页控件(hasPager=true)则 collectMode 为 "next"（翻页采集），无分页控件则推荐 "scroll"（滚动加载）。',
+    '3. 若是单篇文章、编辑/查看弹窗(hasModal)、详情页或混排页面（无明显多行表格和列表），recommendedTab 推荐 "ai-table"（AI 制表）。',
+    '4. 若存在查看/详情/评论按钮(hasDetailButtons=true)，可在步骤中提醒按需开启「同步采集查看/编辑详情」。',
+    '5. 若属于空白页、纯登录页或无内容页，extractable 设为 false 并说明原因。'
+  ].join('\n');
+  const advice=await ai(prompt,profile);
+  $('advisor-verdict').textContent=advice.verdict||(advice.extractable===false?'暂不建议提取':'可提取');
+  $('advisor-summary').textContent=advice.summary||'';
+  const list=$('advisor-steps');
+  list.replaceChildren();
+  for(const s of (Array.isArray(advice.steps)?advice.steps.slice(0,5):[])){
+    const li=document.createElement('li');
+    li.textContent=String(s);
+    list.append(li);
+  }
+  $('advisor-result').hidden=false;
+  setStatus('AI 页面诊断完成');
+});
 
 button('ai',applyAiFieldMapping);
 

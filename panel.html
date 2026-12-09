@@ -22,8 +22,9 @@
           <span class="status-dot" aria-hidden="true"></span>
           <span id="ai-state">未配置 AI</span>
         </button>
-        <button type="button" id="reset-all" class="icon-btn" aria-label="一键重置" title="一键重置（清空字段、锁定状态与当前结果）">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <button type="button" id="reset-all" class="btn-reset-pill" title="一键重置（清空字段、锁定状态与当前结果）">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          重置
         </button>
         <button type="button" id="open-settings" class="icon-btn" aria-label="连接设置" title="连接设置">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -67,6 +68,25 @@
     <main id="controls" class="workspace">
       <!-- Tab 1：智能采表 -->
       <div class="tab-pane" data-tab-pane="collect">
+        <!-- AI 页面诊断与建议 -->
+        <section id="ai-advisor" class="card advisor-card" aria-label="AI 页面诊断">
+          <div class="advisor-bar">
+            <span class="advisor-prompt">不确定当前页面怎么采？让 AI 先诊断</span>
+            <button id="diagnose-page" type="button" class="btn-ai-inline">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
+              AI 诊断页面
+            </button>
+          </div>
+          <div id="advisor-result" class="advisor-result" hidden>
+            <div class="advisor-result-head">
+              <span id="advisor-verdict" class="count-pill">可提取</span>
+              <button id="advisor-close" type="button" class="btn-ghost-sm" aria-label="收起诊断">✕</button>
+            </div>
+            <p id="advisor-summary" class="advisor-summary"></p>
+            <ol id="advisor-steps" class="advisor-steps"></ol>
+          </div>
+        </section>
+
         <!-- 步骤 1：目标识别与字段 -->
         <section class="card" aria-labelledby="step1-title">
           <div class="card-header">

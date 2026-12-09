@@ -623,3 +623,46 @@ export async function readRowDetailText(useSample, matchText){
   if(closed) await sleep(220);
   return {ok:true,detailText,closeFailed:!closed};
 }
+
+export function inspectPageProfile(){
+  const visible=node=>node && node.getClientRects().length>0 && getComputedStyle(node).visibility!=='hidden';
+  const norm=s=>String(s||'').replace(/\s+/g,' ').trim();
+  const modalSel='[role="dialog"],[aria-modal="true"],.el-dialog,.el-drawer,.ant-modal,.ant-drawer,.v-dialog,.modal.show,.drawer.open';
+  const modals=Array.from(document.querySelectorAll(modalSel)).filter(visible);
+  const tables=Array.from(document.querySelectorAll('table')).filter(t=>visible(t) && !t.closest(modalSel) && t.querySelector('td'));
+  const maxTableRows=tables.reduce((m,t)=>Math.max(m,Array.from(t.rows).filter(r=>r.querySelector('td')).length),0);
+  const pagerRe=/^(?:下一[页頁]|下页|next|[›»→>❯⟩])$/i;
+  const hasPager=Boolean(
+    document.querySelector('.el-pagination,.ant-pagination,.vxe-pager,.layui-laypage,.pagination,[class*="pagination" i],[class*="pager" i],[aria-label*="分页"],[aria-label*="pagination" i]')
+    || Array.from(document.querySelectorAll('a,button,[role=button]')).some(b=>visible(b)&&pagerRe.test(norm(b.innerText||b.getAttribute('aria-label')||'')))
+    || /共\s*\d+\s*条|条\/页|跳至\s*\d*\s*页/.test(norm(document.body?.innerText||'').slice(-1500))
+  );
+  const hasDetailButtons=Array.from(document.querySelectorAll('a,button,[role=button]')).some(b=>visible(b)&&/^(?:查看|详情|编辑|查看详情|view|detail|edit)$|^\d+\s*条评论$/i.test(norm(b.innerText||'')));
+  const cardGroups=[];
+  const sig=n=>n.tagName+'.'+Array.from(n.classList).slice(0,2).join('.');
+  for(const p of Array.from(document.querySelectorAll('main *, [role=main] *, body *')).slice(0,4000)){
+    if(!visible(p) || p.children.length<3 || p.closest('nav,aside,header,footer')) continue;
+    const map=new Map();
+    for(const c of p.children){
+      if(!visible(c)) continue;
+      const k=sig(c);
+      map.set(k,(map.get(k)||0)+1);
+    }
+    for(const count of map.values()) if(count>=3) cardGroups.push(count);
+  }
+  const maxCardCount=cardGroups.length?Math.max(...cardGroups):0;
+  const inputsCount=document.querySelectorAll('input:not([type=hidden]),textarea,select').length;
+  const bodySample=norm((document.querySelector('main,[role=main]')||document.body)?.innerText||'').slice(0,800);
+  return {
+    title:document.title||'',
+    url:location.href,
+    hasModal:modals.length>0,
+    tableCount:tables.length,
+    maxTableRows,
+    maxCardCount,
+    hasPager,
+    hasDetailButtons,
+    inputsCount,
+    bodySample
+  };
+}
