@@ -1,5 +1,8 @@
-import {$,button,setStatus,current,run,settings,ai,hasAiConfig,download,sheets} from './common.js';
+import {$,button,setStatus,current,run,settings,ai,hasAiConfig,download} from './common.js';
 import {pick,extract,pageDigest,readRowDetailText,inspectPageProfile} from './extract.js';
+import {IS_ZH, t, applyI18n} from './i18n.js';
+
+applyI18n();
 
 // 顶级 Tab 切换
 function switchTab(name){
@@ -74,8 +77,8 @@ const contact=(row,re)=>[...row.links,row.text,row.detail||''].join(' ').match(r
 function syncSampleBadge(){
   const badge=$('sample-badge');
   badge.dataset.mode=sample?'sample':'auto';
-  badge.textContent=sample?'已锁定样本 ×':'自动识别';
-  badge.title=sample?'点击恢复自动识别':'当前使用页面结构自动识别';
+  badge.textContent=sample?t('modePinnedSample'):t('modeAuto');
+  badge.title=sample?t('modePinnedSampleTitle'):t('modeAutoTitle');
 }
 syncSampleBadge();
 
@@ -83,7 +86,7 @@ $('sample-badge').onclick=()=>{
   if(!sample) return;
   sample=false;
   syncSampleBadge();
-  setStatus('已恢复自动识别模式');
+  setStatus(t('statusRestoredAuto'));
 };
 
 function syncPagerBadge(){
@@ -91,15 +94,15 @@ function syncPagerBadge(){
   const setup=$('pager-setup');
   const badge=$('pager-badge');
   setup.classList.toggle('is-pinned',pinned);
-  $('pager-hint').textContent=pinned?'已锁定分页按钮，点击下方「② 开始自动翻页」即可开采':'建议先点选网页上的 > 或「下一页」按钮，翻页更稳';
-  $('pick-next-label').textContent=pinned?'重新点选':'点选下一页';
+  $('pager-hint').textContent=pinned?t('pagerHintPinned'):t('pagerHintDefault');
+  $('pick-next-label').textContent=pinned?t('repickNextBtn'):t('pickNextBtn');
   const aiHint=$('ai-pagination-row')?.querySelector('small');
-  if(aiHint) aiHint.textContent=pinned?'已锁定分页按钮，将优先使用点选按钮':'未点选或翻页无效时由 AI 兜底';
+  if(aiHint) aiHint.textContent=pinned?t('aiPagerHintPinned'):t('aiPagerHintDefault');
   badge.hidden=collectMode==='scroll'||!pinned;
   if(pinned){
     badge.dataset.mode='sample';
-    badge.textContent='已锁定分页 ×';
-    badge.title='点击清除已锁定的下一页按钮';
+    badge.textContent=t('pagerPinned');
+    badge.title=t('pagerPinnedTitle');
   }
 }
 
@@ -108,7 +111,7 @@ $('pager-badge').onclick=()=>{
   pinnedPager=null;
   pinnedPagerTabId=null;
   syncPagerBadge();
-  setStatus('已取消分页按钮锁定，将自动识别下一页');
+  setStatus(t('statusClearedPager'));
 };
 
 function renderRules(){
@@ -119,7 +122,7 @@ function renderRules(){
     return;
   }
   const label=document.createElement('span');
-  label.textContent='已匹配字段：';
+  label.textContent=t('matchedFieldsLabel');
   box.append(label);
   rules.forEach((rule,idx)=>{
     const tag=document.createElement('span');
@@ -130,7 +133,7 @@ function renderRules(){
     del.type='button';
     del.className='rule-tag-del';
     del.textContent='×';
-    del.title='移除该字段';
+    del.title=t('removeFieldTitle');
     del.onclick=()=>{
       rules.splice(idx,1);
       renderRules();
@@ -144,8 +147,8 @@ function renderRules(){
 
 // 采集模式切换
 const modeLabels={
-  next:'② 开始自动翻页',
-  scroll:'开始滚动加载'
+  next:t('batchStartNext'),
+  scroll:t('batchStartScroll')
 };
 
 let batchState='idle';
@@ -166,11 +169,11 @@ function syncBatchState(state){
     $('batch-start-label').textContent=modeLabels[collectMode];
   }else if(state==='paused'){
     startBtn.className='btn-secondary';
-    $('batch-start-label').textContent='重新开始';
+    $('batch-start-label').textContent=t('batchRestart');
   }else{
     startBtn.className='btn-secondary';
-    $('batch-start-label').textContent='重新采集';
-    $('batch-view-label').textContent=`查看与导出 (${records.length} 条) →`;
+    $('batch-start-label').textContent=t('batchRecollect');
+    $('batch-view-label').textContent=t('batchViewCount',{n:records.length});
   }
   const jumpBar=$('collect-result-banner');
   if(jumpBar) jumpBar.hidden=state==='done' || !records.length;
@@ -208,7 +211,7 @@ $('clear-data').onclick=()=>{
   syncBatchState('idle');
   renderRules();
   render();
-  setStatus('已清空当前采集结果');
+  setStatus(t('statusClearedResults'));
 };
 
 // 顶部一键重置
@@ -235,19 +238,19 @@ $('reset-all').onclick=async()=>{
   render();
   try{
     const tab=await current();
-    $('source').textContent=tab.title||tab.url||'准备就绪 · 打开任意网页开始';
+    $('source').textContent=tab.title||tab.url||t('sourceReady');
   }catch{
-    $('source').textContent='准备就绪 · 打开任意网页开始';
+    $('source').textContent=t('sourceReady');
   }
   switchTab('collect');
-  setStatus('已一键重置，可针对当前网页重新开始');
+  setStatus(t('statusResetAll'));
 };
 
 $('ai-clean-undo').onclick=()=>{
   if(!cleanedTable) return;
   cleanedTable=null;
   renderCleanResult();
-  setStatus('已清除清洗结果，可基于初稿重新清洗');
+  setStatus(t('statusClearedClean'));
 };
 
 function localRules(){
@@ -282,12 +285,12 @@ function effectiveRules(){
     else{
       const hasParts=records.some(row=>row.parts.length);
       base=hasParts
-        ?Array.from({length:records.reduce((width,row)=>Math.max(width,row.parts.length),headings.length)},(_,index)=>({name:headings[index]||'字段 '+(index+1),kind:'part',index}))
-        :[{name:'文本',kind:'text'},{name:'链接',kind:'url'}];
+        ?Array.from({length:records.reduce((width,row)=>Math.max(width,row.parts.length),headings.length)},(_,index)=>({name:headings[index]||t('colField',{n:index+1}),kind:'part',index}))
+        :[{name:t('colText'),kind:'text'},{name:t('colLink'),kind:'url'}];
     }
   }
   if(records.some(r=>r.detailText) && !base.some(r=>r.kind==='detail')){
-    return [...base,{name:'详情内容',kind:'detail'}];
+    return [...base,{name:t('colDetail'),kind:'detail'}];
   }
   return base;
 }
@@ -309,7 +312,7 @@ function renderFieldEditor(){
   if(!records.length){
     const tip=document.createElement('p');
     tip.className='hint';
-    tip.textContent='请先点击上方「识别当前页」或「点选样本」获取样本后再编辑列映射。';
+    tip.textContent=t('fieldEditorEmpty');
     list.append(tip);
     return;
   }
@@ -320,25 +323,25 @@ function renderFieldEditor(){
   for(let i=0;i<maxParts;i++){
     const preview=(sampleRow.parts[i]||'').slice(0,20);
     const h=headings[i]?headings[i]+' · ':'';
-    sources.push({val:'part:'+i,label:`第${i+1}段${h?'('+h.slice(0,-3)+')':''}: ${preview||'(空)'}`});
+    sources.push({val:'part:'+i,label:t('srcPart',{n:i+1,h:h?'('+h.slice(0,-3)+')':'',p:preview||t('srcEmpty')})});
   }
   sources.push(
-    {val:'price',label:'自动提取 · 价格'},
-    {val:'rating',label:'自动提取 · 评分'},
-    {val:'phone',label:'自动提取 · 电话'},
-    {val:'email',label:'自动提取 · 邮箱'},
-    {val:'url',label:'自动提取 · 链接 (URL)'},
-    {val:'title',label:'首段文本 (标题)'},
-    {val:'text',label:'整条卡片原文'}
+    {val:'price',label:t('srcAutoPrice')},
+    {val:'rating',label:t('srcAutoRating')},
+    {val:'phone',label:t('srcAutoPhone')},
+    {val:'email',label:t('srcAutoEmail')},
+    {val:'url',label:t('srcAutoUrl')},
+    {val:'title',label:t('srcTitle')},
+    {val:'text',label:t('srcText')}
   );
   rules.forEach((rule,idx)=>{
     const rowEl=document.createElement('div');
     rowEl.className='field-editor-row';
     const nameInput=document.createElement('input');
     nameInput.value=rule.name;
-    nameInput.placeholder='列名';
+    nameInput.placeholder=t('colNamePlaceholder');
     nameInput.oninput=()=>{
-      rule.name=nameInput.value.trim()||'列 '+(idx+1);
+      rule.name=nameInput.value.trim()||t('colCol',{n:idx+1});
       renderRules();
       render();
     };
@@ -362,7 +365,7 @@ function renderFieldEditor(){
     delBtn.type='button';
     delBtn.className='field-editor-del';
     delBtn.textContent='×';
-    delBtn.title='删除此列';
+    delBtn.title=t('deleteColTitle');
     delBtn.onclick=()=>{
       rules.splice(idx,1);
       renderFieldEditor();
@@ -383,9 +386,9 @@ $('toggle-field-editor').onclick=()=>{
 };
 
 $('add-field-col').onclick=()=>{
-  if(!records.length){setStatus('请先识别当前页或点选样本',{error:true});return;}
+  if(!records.length){setStatus(t('errDetectFirst'),{error:true});return;}
   if(!rules.length) rules=effectiveRules().map(r=>({...r}));
-  rules.push({name:'新字段 '+(rules.length+1),kind:'part',index:0});
+  rules.push({name:t('colNewField',{n:rules.length+1}),kind:'part',index:0});
   renderFieldEditor();
   renderRules();
   render();
@@ -411,7 +414,7 @@ function renderCleanResult(){
   const [columns,...rows]=cleanedTable;
   box.hidden=false;
   undo.hidden=false;
-  $('clean-result-count').textContent=rows.length+' 条';
+  $('clean-result-count').textContent=t('countItems',{n:rows.length});
   const table=$('clean-preview-table');
   table.replaceChildren();
   table.classList.toggle('few-cols',columns.length<=2);
@@ -427,7 +430,7 @@ function renderCleanResult(){
     open.className='row-open';
     open.type='button';
     open.textContent=index+1;
-    open.setAttribute('aria-label','查看第 '+(index+1)+' 条清洗记录');
+    open.setAttribute('aria-label',t('ariaViewCleanRow',{n:index+1}));
     open.onclick=()=>showRow(columns,rows[index],index,open,'clean');
     row.insertCell().append(open);
     for(const cell of rows[index]){
@@ -447,11 +450,11 @@ function render(){
   $('tab-result-count').hidden=!hasRecords;
   $('tab-result-count').textContent=String(records.length);
   $('collect-result-banner').hidden=!hasRecords || batchState==='done';
-  $('collect-result-summary').textContent='当前已有 '+records.length+' 条初稿记录';
+  $('collect-result-summary').textContent=t('collectDraftSummary',{n:records.length});
   $('clean-empty-hint').hidden=hasRecords;
   $('clean-workspace').hidden=!hasRecords;
   $('clean-data-badge').hidden=!hasRecords;
-  $('clean-data-badge').textContent=records.length+' 条';
+  $('clean-data-badge').textContent=t('countItems',{n:records.length});
   renderCleanResult();
   if(!$('field-editor').hidden) renderFieldEditor();
   if(!hasRecords) return;
@@ -461,7 +464,7 @@ function render(){
   previewPage=Math.max(0,Math.min(previewPage,Math.ceil(rows.length/size)-1));
   const start=previewPage*size;
   const end=Math.min(start+size,rows.length);
-  $('preview-count').textContent=rows.length+' 条';
+  $('preview-count').textContent=t('countItems',{n:rows.length});
   $('preview-grid').hidden=!rows.length;
   $('preview-pages').hidden=!rows.length;
   $('preview-range').textContent=(start+1)+'–'+end+' / '+rows.length;
@@ -484,7 +487,7 @@ function render(){
     open.className='row-open';
     open.type='button';
     open.textContent=index+1;
-    open.setAttribute('aria-label','查看第 '+(index+1)+' 条记录');
+    open.setAttribute('aria-label',t('ariaViewRow',{n:index+1}));
     open.onclick=()=>showRow(columns,rows[index],index,open,'raw');
     row.insertCell().append(open);
     for(const [column,cell] of rows[index].entries()){
@@ -503,7 +506,7 @@ let editingContext=null;
 
 function showRow(columns,row,index,trigger,mode='raw'){
   const dialog=$('row-detail');
-  $('row-title').textContent='编辑第 '+(index+1)+' 条记录';
+  $('row-title').textContent=t('editRowTitle',{n:index+1});
   const fields=$('row-fields');
   fields.replaceChildren();
   editingContext={mode,index,columns,inputs:[]};
@@ -542,7 +545,7 @@ $('row-save').onclick=()=>{
     render();
   }
   $('row-detail').close();
-  setStatus('已保存第 '+(editingContext.index+1)+' 条记录的修改');
+  setStatus(t('statusRowSaved',{n:editingContext.index+1}));
 };
 
 $('row-delete').onclick=()=>{
@@ -556,7 +559,7 @@ $('row-delete').onclick=()=>{
     render();
   }
   $('row-detail').close();
-  setStatus('已删除第 '+(idx+1)+' 条记录');
+  setStatus(t('statusRowDeleted',{n:idx+1}));
 };
 
 $('fields').onkeydown=e=>{
@@ -571,7 +574,7 @@ async function collect(mode, tab, manualPager=null, resume=false){
   const prevSource=sourceId;
   const prevOrigin=sourceOrigin;
   sourceId=tab.id;
-  $('source').textContent=tab.title||tab.url||'当前网页';
+  $('source').textContent=tab.title||tab.url||t('sourceCurrent');
   const max=mode?Math.max(1,Math.min(50,Math.floor(Number($('limit').value)||1))):1;
   const stop=$('stop');
   const abort=new AbortController();
@@ -593,7 +596,7 @@ async function collect(mode, tab, manualPager=null, resume=false){
   });
   async function snapshot(){
     const result=await run(tab,extract,sample,'');
-    if(!result)throw Error('无法读取当前网页');
+    if(!result)throw Error(t('errCantReadPage'));
     return result;
   }
   const rowKey=row=>JSON.stringify({text:row.text,parts:row.parts,links:row.links});
@@ -664,21 +667,21 @@ async function collect(mode, tab, manualPager=null, resume=false){
           if(abort.signal.aborted) break;
           if(i>0) await humanDelay(abort.signal);
           if(abort.signal.aborted) break;
-          setStatus(`第 ${rounds} 页 · 正在抓取第 ${i+1}/${pendingRows.length} 条详情…`,{working:true});
+          setStatus(t('statusDetailProgress',{r:rounds,i:i+1,total:pendingRows.length}),{working:true});
           const detailRes=await run(tab,readRowDetailText,sample,pendingRows[i].text);
           if(detailRes?.ok && detailRes.detailText){
             pendingRows[i].detailText=detailRes.detailText;
             render();
           }
           if(detailRes?.closeFailed){
-            reason='详情弹窗未能自动关闭，已暂停（可手动关闭后点「继续采集」）';
+            reason=t('reasonModalClose');
             break;
           }
         }
         if(reason) break;
       }
       if(abort.signal.aborted)break;
-      setStatus((mode==='next'?'已扫描 '+rounds+' 页':'已扫描 '+rounds+' 轮')+'，累计 '+records.length+' 条',{working:Boolean(mode)});
+      setStatus(t('statusScanProgress',{prefix:mode==='next'?t('scanPages',{r:rounds}):t('scanRounds',{r:rounds}),n:records.length}),{working:Boolean(mode)});
       if(step+1===max || !mode)break;
       await humanDelay(abort.signal);
       if(abort.signal.aborted)break;
@@ -690,11 +693,14 @@ async function collect(mode, tab, manualPager=null, resume=false){
         const signature=JSON.stringify(candidates);
         let choice=pagerChoices.get(signature);
         if(!pagerChoices.has(signature)){
-          if(pagerChoices.size>=3){reason='已达到本次 AI 识别上限';return null;}
-          setStatus('AI 正在识别分页控件，已采集 '+records.length+' 条…',{working:true});
+          if(pagerChoices.size>=3){reason=t('reasonAiLimit');return null;}
+          setStatus(t('statusAiPager',{n:records.length}),{working:true});
           try{
-            choice=await ai('从候选控件中选择最像下一页或加载更多的一项。只返回 {id, strategy}，strategy 必须原样使用候选项给出的 click、link 或 more。证据不足时返回 {id:null}。不要选择上一页、页码、翻到末页或其他操作。',{candidates},settings,abort.signal);
-          }catch(error){reason='AI 分页识别失败：'+error.message;return null;}
+            choice=await ai(IS_ZH
+              ?'从候选控件中选择最像下一页或加载更多的一项。只返回 {id, strategy}，strategy 必须原样使用候选项给出的 click、link 或 more。证据不足时返回 {id:null}。不要选择上一页、页码、翻到末页或其他操作。'
+              :'Select the candidate control most likely to be Next Page or Load More. Return {id, strategy} using the exact click, link, or more strategy from candidates, or {id:null} if uncertain. Never pick Previous, page numbers, or Last.',
+              {candidates},settings,abort.signal);
+          }catch(error){reason=t('reasonAiPagerFail',{msg:error.message});return null;}
           pagerChoices.set(signature,choice);
         }
         if(abort.signal.aborted) return null;
@@ -703,7 +709,7 @@ async function collect(mode, tab, manualPager=null, resume=false){
       }
       async function runActionAndWait(act){
         if(act?.url){
-          if(visited.has(act.url)){reason='下一页已访问过';return false;}
+          if(visited.has(act.url)){reason=t('reasonVisited');return false;}
           await chrome.tabs.update(tab.id,{url:act.url});
         }
         for(let attempt=0;attempt<(mode==='next'?36:8);attempt++){
@@ -711,10 +717,10 @@ async function collect(mode, tab, manualPager=null, resume=false){
           if(abort.signal.aborted) return false;
           const active=await chrome.tabs.get(tab.id);
           if(active.url && new URL(active.url).origin!==new URL(previous.url).origin){
-            throw Error('页面跳转到其他站点，已停止采集');
+            throw Error(t('errCrossOrigin'));
           }
           if(active.url && riskUrlRe.test(active.url) && !riskUrlRe.test(previous.url)){
-            throw Error('检测到登录或安全验证跳转，已自动暂停并保留当前数据');
+            throw Error(t('errLoginGate'));
           }
           if(active.status==='loading')continue;
           try{result=await snapshot();}
@@ -723,7 +729,7 @@ async function collect(mode, tab, manualPager=null, resume=false){
             continue;
           }
           if(!result.rows.length && riskTextRe.test(active.title||'')){
-            throw Error('检测到频率限制或人机验证，已自动暂停并保留当前数据');
+            throw Error(t('errRateLimit'));
           }
           if(result.rows.length && JSON.stringify(result.rows)!==before) return true;
         }
@@ -736,7 +742,7 @@ async function collect(mode, tab, manualPager=null, resume=false){
         action=await tryAiPager();
       }
       if(mode==='next' && (!action || action.end)){
-        if(!reason) reason=action?.end?(rounds===1?'当前已是最后一页（如需全量请先切回第 1 页）':'已到最后一页'):'没有识别到可用的分页控件';
+        if(!reason) reason=action?.end?(rounds===1?t('reasonAlreadyLast'):t('reasonLastPage')):t('reasonNoPager');
         break;
       }
       let changed=await runActionAndWait(action);
@@ -747,20 +753,20 @@ async function collect(mode, tab, manualPager=null, resume=false){
       }
       if(abort.signal.aborted)break;
       if(mode==='next' && !changed){
-        if(!reason) reason=manualPager?'第 '+rounds+' 页翻页等待超时（接口较慢或无法继续翻页）':'等待下一页超时或列表没有变化';
+        if(!reason) reason=manualPager?t('reasonPagerTimeoutManual',{r:rounds}):t('reasonPagerTimeoutAuto');
         break;
       }
       if(mode==='scroll'){
         idle=added||changed||action?0:idle+1;
-        if(idle>=2){reason='已到底，未发现新记录';break;}
+        if(idle>=2){reason=t('reasonBottom');break;}
       }
     }
-    endedNaturally=!abort.signal.aborted && (!reason || /最后一页|已到底/.test(reason));
+    endedNaturally=!abort.signal.aborted && (!reason || reason===t('reasonLastPage') || reason===t('reasonBottom'));
     if(!mode && records.length){
       if(hasAiConfig() && !rules.length){
         try{
           await applyAiFieldMapping();
-          setStatus(`已识别 ${records.length} 条记录，AI 已自动匹配 ${rules.length} 个字段`);
+          setStatus(t('statusDetectedAndMatched',{n:records.length,m:rules.length}));
           return;
         }catch{}
       }
@@ -769,7 +775,7 @@ async function collect(mode, tab, manualPager=null, resume=false){
         renderRules();
       }
     }
-    const finalMsg=abort.signal.aborted?'已暂停，保留 '+records.length+' 条记录（可点「继续采集」）':records.length?'已完成采集 · '+records.length+' 条'+(reason?' · '+reason:''):'未找到重复记录，请点选样本';
+    const finalMsg=abort.signal.aborted?t('statusPaused',{n:records.length}):records.length?t('statusDone',{n:records.length,r:reason?' · '+reason:''}):t('statusNoListFound');
     setStatus(finalMsg,{working:false,error:!records.length&&!abort.signal.aborted});
   } finally {
     stop.hidden=true;
@@ -791,11 +797,11 @@ button('auto',async()=>{
 
 button('pick',async()=>{
   const tab=await current();
-  setStatus('请在原网页点击一条样本记录（按 Esc 取消）',{working:true});
+  setStatus(t('statusPickSample'),{working:true});
   sample=await run(tab,pick);
   syncSampleBadge();
   if(sample) await collect(undefined,tab);
-  else setStatus('已取消点选样本');
+  else setStatus(t('statusCancelSample'));
 });
 
 button('batch-start',async()=>{
@@ -812,23 +818,23 @@ button('batch-resume',async()=>{
 
 button('pick-next',async()=>{
   const tab=await current();
-  setStatus('请在原网页点击「下一页」或 > 按钮（按 Esc 取消）',{working:true});
+  setStatus(t('statusPickNext'),{working:true});
   const pager=await run(tab,pick,'pager');
   if(pager){
     pinnedPager=pager;
     pinnedPagerTabId=tab.id;
     syncPagerBadge();
-    setStatus('已锁定「下一页」按钮，请确认页数后点击「② 开始自动翻页」');
+    setStatus(t('statusPinnedNext'));
   } else {
-    setStatus('已取消点选下一页');
+    setStatus(t('statusCancelNext'));
   }
 });
 
 async function applyAiFieldMapping(){
-  if(!records.length)throw Error('请先识别当前页或点选样本');
-  setStatus('AI 正在分析样本并匹配字段…',{working:true});
+  if(!records.length)throw Error(t('errDetectFirst'));
+  setStatus(t('statusAiMatching'),{working:true});
   const fieldsText=$('fields').value.trim();
-  const prompt=[
+  const prompt=(IS_ZH?[
     '你是网页数据字段映射助手。请根据表头(columns)与样本(samples)返回 JSON 对象：{rules:[{name,kind,index}]}。',
     '规则要求：',
     '1. kind 只能是 part、email、phone、url、rating、price、title、text。',
@@ -836,7 +842,15 @@ async function applyAiFieldMapping(){
     '3. 如果用户指定了 fields，则按 fields 中的需求逐一匹配最合适的列或正则类型（email/phone/url/rating/price）。',
     '4. 如果用户未指定 fields（为空），请自动挑选所有有价值的业务字段：跳过空白列、纯勾选框列以及“操作/查看/编辑/删除”等按钮列；name 使用对应的表头名（若表头为空则根据样本内容推断准确可读的中文列名）。',
     '5. 最多返回 24 个字段，不要输出任何 JavaScript 或多余解释。'
-  ].join('\n');
+  ]:[
+    'You are a web data field mapping assistant. Return a JSON object {rules:[{name,kind,index}]} from columns and samples.',
+    'Rules:',
+    '1. kind must be one of: part, email, phone, url, rating, price, title, text.',
+    '2. Prefer kind:"part" with 0-based index matching samples.parts when a field corresponds to a column/part.',
+    '3. If fields are specified by the user, match each requested field to the best column or extractor kind.',
+    '4. If fields are empty, auto-select all meaningful business fields, skipping empty columns, checkboxes, and action buttons (Edit/View/Delete); use the column header or infer a clear English name.',
+    '5. Return at most 24 rules with no extra explanation.'
+  ]).join('\n');
   const payload={
     fields:fieldsText,
     columns:headings.map((heading,index)=>({index,heading})),
@@ -847,24 +861,24 @@ async function applyAiFieldMapping(){
     }))
   };
   const result=await ai(prompt,payload);
-  if(!Array.isArray(result.rules))throw Error('AI 未返回字段规则');
+  if(!Array.isArray(result.rules))throw Error(t('errAiNoRules'));
   const valid=result.rules.slice(0,24).filter(rule=>rule&&typeof rule.name==='string'&&['part','email','phone','url','rating','price','title','text'].includes(rule.kind)&&(rule.kind!=='part'||Number.isInteger(rule.index)&&rule.index>=0&&rule.index<32));
-  if(!valid.length)throw Error('AI 未返回可用字段规则');
+  if(!valid.length)throw Error(t('errAiNoValidRules'));
   rules=valid;
   renderRules();
   render();
-  setStatus('AI 已匹配 '+valid.length+' 个字段');
+  setStatus(t('statusAiMatched',{n:valid.length}));
 }
 
 $('advisor-close').onclick=()=>{$('advisor-result').hidden=true;};
 
 button('diagnose-page',async()=>{
   const tab=await current();
-  $('source').textContent=tab.title||tab.url||'当前网页';
-  setStatus('AI 正在诊断当前网页结构…',{working:true});
+  $('source').textContent=tab.title||tab.url||t('sourceCurrent');
+  setStatus(t('statusAiDiagnosing'),{working:true});
   const profile=await run(tab,inspectPageProfile);
-  if(!profile) throw Error('未能读取当前网页信息');
-  const prompt=[
+  if(!profile) throw Error(t('errNoProfile'));
+  const prompt=(IS_ZH?[
     '你是网页数据采集顾问。请根据当前页面结构特征(profile)判断是否可提取，并给出简洁专业的操作建议与步骤。',
     '只输出 JSON 对象，格式严格为：',
     '{"extractable":true,"verdict":"简短结论如：可提取 · 推荐翻页采集","recommendedTab":"collect或ai-table","collectMode":"next或scroll","enableDetail":false,"summary":"1-2句通俗易懂的页面诊断说明","steps":["步骤1","步骤2","步骤3"]}',
@@ -874,9 +888,19 @@ button('diagnose-page',async()=>{
     '3. 若是单篇文章、编辑/查看弹窗(hasModal)、详情页或混排页面（无明显多行表格和列表），recommendedTab 推荐 "ai-table"（AI 制表）。',
     '4. 若存在查看/详情/评论按钮(hasDetailButtons=true)，可在步骤中提醒按需开启「同步采集查看/编辑详情」。',
     '5. 若属于空白页、纯登录页或无内容页，extractable 设为 false 并说明原因。'
-  ].join('\n');
+  ]:[
+    'You are a web scraping advisor. Analyze the page profile and return a JSON object with extraction advice and clear steps in English.',
+    'Output JSON only:',
+    '{"extractable":true,"verdict":"Short verdict e.g. Extractable · Pagination Recommended","recommendedTab":"collect or ai-table","collectMode":"next or scroll","enableDetail":false,"summary":"1-2 concise sentences","steps":["Step 1","Step 2","Step 3"]}',
+    'Rules:',
+    '1. In summary and steps, always refer to exact UI button labels ("Smart Scrape", "AI Table", "Detect Page", "Pick Sample", "Pagination", "Infinite Scroll", "Pick Next", "AI Match Fields", "Collect View/Edit Details") rather than internal code identifiers.',
+    '2. If tableCount>0 with maxTableRows>=2 or maxCardCount>=3, recommend "collect"; use "next" if hasPager=true else "scroll".',
+    '3. For single articles, modals (hasModal), or detail pages, recommend "ai-table".',
+    '4. If hasDetailButtons=true, mention enabling "Collect View/Edit Details" if needed.',
+    '5. For blank/login/empty pages, set extractable=false and explain why.'
+  ]).join('\n');
   const advice=await ai(prompt,profile);
-  $('advisor-verdict').textContent=advice.verdict||(advice.extractable===false?'暂不建议提取':'可提取');
+  $('advisor-verdict').textContent=advice.verdict||(advice.extractable===false?t('advisorVerdictNo'):t('advisorVerdictOk'));
   $('advisor-summary').textContent=advice.summary||'';
   const list=$('advisor-steps');
   list.replaceChildren();
@@ -886,7 +910,7 @@ button('diagnose-page',async()=>{
     list.append(li);
   }
   $('advisor-result').hidden=false;
-  setStatus('AI 页面诊断完成');
+  setStatus(t('statusAiDiagnosed'));
 });
 
 button('ai',applyAiFieldMapping);
@@ -895,12 +919,12 @@ button('ai-generate-table',async()=>{
   const tab=await current();
   sourceId=tab.id;
   sourceOrigin=new URL(tab.url).origin;
-  $('source').textContent=tab.title||tab.url||'当前网页';
-  setStatus('正在读取当前网页内容…',{working:true});
+  $('source').textContent=tab.title||tab.url||t('sourceCurrent');
+  setStatus(t('statusReadingPage'),{working:true});
   const digest=await run(tab,pageDigest);
-  if(!digest || (!digest.text && !digest.links?.length)) throw Error('未能从当前网页读取到有效内容');
+  if(!digest || (!digest.text && !digest.links?.length)) throw Error(t('errNoPageContent'));
   const requirement=$('ai-table-prompt').value.trim();
-  const prompt=[
+  const prompt=(IS_ZH?[
     '你是专业网页信息整理与制表助手。请通读用户提供的网页摘要(title, url, description, text, links)，按需求整合成完整的二维结构化表格。',
     '只输出 JSON 对象，格式严格为：{"columns":["列名1","列名2",...],"rows":[["值1","值2",...],...]}。',
     '核心要求：',
@@ -909,21 +933,30 @@ button('ai-generate-table',async()=>{
     '3. rows 中每一行的长度必须与 columns 长度完全一致，缺失项填 ""。',
     '4. 严格依据网页真实内容提取与整合，优先保留完整标题（不要自行截断），禁止编造网页中不存在的数据。',
     '5. 最多输出 150 行。'
-  ].join('\n');
-  setStatus('AI 正在整合页面信息并生成表格…',{working:true});
+  ]:[
+    'You are a web information structuring assistant. Read the page digest (title, url, description, text, links) and organize it into a 2D table.',
+    'Output JSON only: {"columns":["Col1","Col2",...],"rows":[["Val1","Val2",...],...]}.',
+    'Requirements:',
+    '1. Extract ALL matching items/rows present in the page digest, never just a partial sample.',
+    '2. Keep 2-10 clear English column names (or match the page language if requested); omit all-empty columns.',
+    '3. Every row must have the exact same length as columns; use "" for missing cells.',
+    '4. Stay strictly faithful to the page content without truncating titles or fabricating values.',
+    '5. Output at most 150 rows.'
+  ]).join('\n');
+  setStatus(t('statusAiGenerating'),{working:true});
   const result=await ai(prompt,{
-    requirement:requirement||'自动归纳当前页面的核心信息并整理为最合适的结构化表格',
+    requirement:requirement||t('chipPreset1Prompt'),
     page:digest
   });
   if(!Array.isArray(result.columns)||!result.columns.length||!Array.isArray(result.rows)||!result.rows.length){
-    throw Error('AI 未能从当前页面整理出有效的表格数据');
+    throw Error(t('errAiNoTable'));
   }
-  const cols=result.columns.slice(0,16).map(c=>String(c||'').trim()||'未命名列');
+  const cols=result.columns.slice(0,16).map(c=>String(c||'').trim()||t('colUnnamed'));
   const cleanRows=result.rows.slice(0,200).filter(Array.isArray).map(row=>{
     const parts=cols.map((_,i)=>row[i]==null?'':String(row[i]).trim());
     return {text:parts.join(' '),parts,links:[]};
   }).filter(r=>r.parts.some(Boolean));
-  if(!cleanRows.length) throw Error('AI 返回的表格为空');
+  if(!cleanRows.length) throw Error(t('errAiEmptyTable'));
   headings=cols;
   records=cleanRows;
   rules=cols.map((name,index)=>({name,kind:'part',index}));
@@ -932,55 +965,62 @@ button('ai-generate-table',async()=>{
   renderRules();
   render();
   switchTab('result');
-  setStatus('AI 已整合生成 '+records.length+' 条记录'+(digest.truncated?'（页面较长，已基于前 24,000 字整理）':'')+'，可直接预览或导出');
+  setStatus(t('statusAiGenerated',{n:records.length,trunc:digest.truncated?t('statusTruncated'):''}));
 });
 
 button('ai-clean-run',async()=>{
-  if(!records.length) throw Error('当前没有待清洗的数据');
+  if(!records.length) throw Error(t('errNoCleanData'));
   const [columns,...rows]=cleanedTable||data();
-  if(!rows.length) throw Error('当前表格没有数据行');
+  if(!rows.length) throw Error(t('errNoCleanRows'));
   const requirement=$('ai-clean-prompt').value.trim();
-  const prompt=[
+  const prompt=(IS_ZH?[
     '你是专业数据清洗与精加工助手。请根据用户要求清洗并返回结构化表格。',
     '只输出 JSON 对象，格式严格为：{"columns":["列名1",...],"rows":[["值1",...],...]}。',
     '核心要求：',
     '1. rows 中每行长度必须与 columns 完全一致，缺失值填 ""。',
     '2. 忠实保留原数据的真实事实，不要编造不存在的记录；如果执行去重或剔除无效行，可减少行数。',
     '3. 如果用户要求拆分裂变（如从地址拆出省、市）或格式统一（如价格纯数字、评分转数字、电话标准化），请严格按要求处理每一行。'
-  ].join('\n');
+  ]:[
+    'You are a data cleaning assistant. Clean and return a structured table according to the user instructions.',
+    'Output JSON only: {"columns":["Col1",...],"rows":[["Val1",...],...]}.',
+    'Requirements:',
+    '1. Every row must match the exact length of columns; use "" for missing values.',
+    '2. Preserve factual accuracy without fabricating data; deduplication or filtering may reduce row count.',
+    '3. Follow splitting or normalization instructions (e.g. numeric prices, ratings, phone formats, address splitting) consistently for every row.'
+  ]).join('\n');
   const batchSize=60;
   const totalBatches=Math.ceil(rows.length/batchSize);
   let nextCols=columns;
   const cleanedRows=[];
   for(let i=0;i<totalBatches;i++){
     const chunk=rows.slice(i*batchSize,(i+1)*batchSize);
-    setStatus(totalBatches>1?`AI 正在清洗数据（第 ${i+1}/${totalBatches} 批）…`:'AI 正在清洗数据…',{working:true});
+    setStatus(totalBatches>1?t('statusAiCleaningBatch',{i:i+1,total:totalBatches}):t('statusAiCleaning'),{working:true});
     const payload={
-      requirement:requirement||'去除重复行与空行，统一字段格式并规范化列名',
+      requirement:requirement||t('chipClean1Prompt'),
       inputColumns:columns,
       rows:chunk
     };
     if(i>0) payload.targetColumns=nextCols;
     const res=await ai(prompt,payload);
-    if(!Array.isArray(res.columns)||!Array.isArray(res.rows)) throw Error('AI 未返回有效清洗结果');
-    if(i===0 && res.columns.length) nextCols=res.columns.slice(0,24).map(c=>String(c||'').trim()||'未命名列');
+    if(!Array.isArray(res.columns)||!Array.isArray(res.rows)) throw Error(t('errAiCleanBad'));
+    if(i===0 && res.columns.length) nextCols=res.columns.slice(0,24).map(c=>String(c||'').trim()||t('colUnnamed'));
     for(const r of res.rows){
       if(!Array.isArray(r)) continue;
       const parts=nextCols.map((_,idx)=>r[idx]==null?'':String(r[idx]).trim());
       if(parts.some(Boolean)) cleanedRows.push(parts);
     }
   }
-  if(!cleanedRows.length) throw Error('清洗后结果为空，请调整清洗条件');
+  if(!cleanedRows.length) throw Error(t('errAiCleanEmpty'));
   cleanedTable=[nextCols,...cleanedRows];
   renderCleanResult();
-  setStatus('AI 清洗完成（共 '+cleanedRows.length+' 条），可在下方预览或直接导出');
+  setStatus(t('statusAiCleanDone',{n:cleanedRows.length}));
 });
 
 function exportCsvRows(rows, filename){
-  if(rows.length<2) throw Error('没有可导出的记录');
+  if(rows.length<2) throw Error(t('errNoExportRows'));
   const csv=rows.map(row=>row.map(cell=>'"'+(/^[\s]*[=+\-@]|^[\t\r\n]/.test(cell)?"'"+cell:cell).replaceAll('"','""')+'"').join(',')).join('\r\n');
   download(filename,'\ufeff'+csv,'text/csv;charset=utf-8');
-  setStatus('CSV 文件已生成并开始下载');
+  setStatus(t('statusCsvReady'));
 }
 
 function splitOversizedColumns(rows, limit=32000){
@@ -990,7 +1030,7 @@ function splitOversizedColumns(rows, limit=32000){
   const nextHeader=[];
   header.forEach((h,c)=>{
     nextHeader.push(h);
-    for(let k=1;k<colChunks[c];k++) nextHeader.push(`${h}_续${k}`);
+    for(let k=1;k<colChunks[c];k++) nextHeader.push(h+t('excelContSuffix',{k}));
   });
   const nextBody=body.map(r=>{
     const out=[];
@@ -1004,27 +1044,16 @@ function splitOversizedColumns(rows, limit=32000){
 }
 
 function exportXlsxRows(rows, filename){
-  if(rows.length<2) throw Error('没有可导出的记录');
+  if(rows.length<2) throw Error(t('errNoExportRows'));
   const safeRows=splitOversizedColumns(rows);
   const book=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet(safeRows),'网页提表');
+  XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet(safeRows),t('sheetName'));
   XLSX.writeFile(book,filename);
-  setStatus(safeRows[0].length>rows[0].length?'Excel 已生成（超长列已自动分列续写）':'Excel 文件已生成并开始下载');
+  setStatus(safeRows[0].length>rows[0].length?t('statusExcelSplit'):t('statusExcelReady'));
 }
 
-async function exportSheetsRows(allRows){
-  if(allRows.length<2) throw Error('没有可导出的记录');
-  const [columns,...rows]=allRows;
-  const target=await sheets();const existing=await target.columns();
-  if(existing.length&&JSON.stringify(existing)!==JSON.stringify(columns))throw Error('表头与目标工作表第 1 行不一致');
-  await target.append(existing.length?rows:[columns,...rows]);
-  setStatus('已写入 '+rows.length+' 条记录到 Google Sheets');
-}
+button('csv',()=>exportCsvRows(data(),t('fileDraftCsv')));
+button('xlsx',()=>exportXlsxRows(data(),t('fileDraftXlsx')));
 
-button('csv',()=>exportCsvRows(data(),'网页提表.csv'));
-button('xlsx',()=>exportXlsxRows(data(),'网页提表.xlsx'));
-button('sheets',()=>exportSheetsRows(data()));
-
-button('clean-csv',()=>exportCsvRows(cleanedTable||[],'网页提表_已清洗.csv'));
-button('clean-xlsx',()=>exportXlsxRows(cleanedTable||[],'网页提表_已清洗.xlsx'));
-button('clean-sheets',()=>exportSheetsRows(cleanedTable||[]));
+button('clean-csv',()=>exportCsvRows(cleanedTable||[],t('fileCleanCsv')));
+button('clean-xlsx',()=>exportXlsxRows(cleanedTable||[],t('fileCleanXlsx')));

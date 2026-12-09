@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Table Scout - AI Web Scraper"
+  },
+  "extDesc": {
+    "message": "AI side-panel scraper: auto-detect fields, paginate or scroll-collect, AI table & cleaning, export Excel/CSV."
+  }
+}

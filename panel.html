@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>网页智能提表</title>
+  <title data-i18n="appName">网页智能提表</title>
   <link rel="stylesheet" href="panel.css">
 </head>
 <body>
@@ -13,43 +13,43 @@
       <div class="brand">
         <img src="icons/48.png" alt="" width="32" height="32" class="brand-icon">
         <div class="brand-text">
-          <h1>网页智能提表</h1>
-          <p id="source" title="当前来源网页">准备就绪 · 打开任意网页开始</p>
+          <h1 data-i18n="appName">网页智能提表</h1>
+          <p id="source" data-i18n="sourceReady" data-i18n-title="sourceTitleAttr" title="当前来源网页">准备就绪 · 打开任意网页开始</p>
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" id="ai-badge" class="status-pill" title="配置 AI 模型">
+        <button type="button" id="ai-badge" class="status-pill" data-i18n-title="aiBadgeTitle" title="配置 AI 模型">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="ai-state">未配置 AI</span>
+          <span id="ai-state" data-i18n="aiNotConfigured">未配置 AI</span>
         </button>
-        <button type="button" id="reset-all" class="btn-reset-pill" title="一键重置（清空字段、锁定状态与当前结果）">
+        <button type="button" id="reset-all" class="btn-reset-pill" data-i18n-title="resetTitle" title="一键重置（清空字段、锁定状态与当前结果）">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-          重置
+          <span data-i18n="resetLabel">重置</span>
         </button>
-        <button type="button" id="open-settings" class="icon-btn" aria-label="连接设置" title="连接设置">
+        <button type="button" id="open-settings" class="icon-btn" data-i18n-aria="settingsLabel" data-i18n-title="settingsLabel" aria-label="连接设置" title="连接设置">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
 
     <!-- 顶级功能导航栏 -->
-    <nav class="app-tabs app-tabs-4" role="tablist" aria-label="功能模块">
+    <nav class="app-tabs app-tabs-4" role="tablist" data-i18n-aria="navLabel" aria-label="功能模块">
       <button type="button" class="app-tab active" role="tab" data-tab="collect" aria-selected="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
-        智能采表
+        <span data-i18n="tabCollect">智能采表</span>
       </button>
       <button type="button" class="app-tab" role="tab" data-tab="ai-table" aria-selected="false">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
-        AI 制表
+        <span data-i18n="tabAiTable">AI 制表</span>
       </button>
       <button type="button" class="app-tab" role="tab" data-tab="result" aria-selected="false">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        初稿结果
+        <span data-i18n="tabResult">初稿结果</span>
         <span id="tab-result-count" class="tab-badge" hidden>0</span>
       </button>
       <button type="button" class="app-tab" role="tab" data-tab="ai-clean" aria-selected="false">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-        AI 清洗
+        <span data-i18n="tabClean">AI 清洗</span>
       </button>
     </nav>
 
@@ -61,7 +61,7 @@
       </div>
       <button id="stop" type="button" class="btn-danger-sm" hidden>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-        停止
+        <span data-i18n="stopBtn">停止</span>
       </button>
     </div>
 
@@ -69,18 +69,18 @@
       <!-- Tab 1：智能采表 -->
       <div class="tab-pane" data-tab-pane="collect">
         <!-- AI 页面诊断与建议 -->
-        <section id="ai-advisor" class="card advisor-card" aria-label="AI 页面诊断">
+        <section id="ai-advisor" class="card advisor-card" data-i18n-aria="advisorAria" aria-label="AI 页面诊断">
           <div class="advisor-bar">
-            <span class="advisor-prompt">不确定当前页面怎么采？让 AI 先诊断</span>
+            <span class="advisor-prompt" data-i18n="advisorPrompt">不确定当前页面怎么采？让 AI 先诊断</span>
             <button id="diagnose-page" type="button" class="btn-ai-inline">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
-              AI 诊断页面
+              <span data-i18n="advisorBtn">AI 诊断页面</span>
             </button>
           </div>
           <div id="advisor-result" class="advisor-result" hidden>
             <div class="advisor-result-head">
-              <span id="advisor-verdict" class="count-pill">可提取</span>
-              <button id="advisor-close" type="button" class="btn-ghost-sm" aria-label="收起诊断">✕</button>
+              <span id="advisor-verdict" class="count-pill" data-i18n="advisorVerdictOk">可提取</span>
+              <button id="advisor-close" type="button" class="btn-ghost-sm" data-i18n-aria="advisorCloseAria" aria-label="收起诊断">✕</button>
             </div>
             <p id="advisor-summary" class="advisor-summary"></p>
             <ol id="advisor-steps" class="advisor-steps"></ol>
@@ -92,44 +92,44 @@
           <div class="card-header">
             <div class="card-title-group">
               <span class="step-badge">1</span>
-              <h2 id="step1-title">识别列表与字段</h2>
+              <h2 id="step1-title" data-i18n="step1Title">识别列表与字段</h2>
             </div>
-            <span id="sample-badge" class="mode-badge" data-mode="auto">自动识别</span>
+            <span id="sample-badge" class="mode-badge" data-mode="auto" data-i18n="modeAuto">自动识别</span>
           </div>
-          <p class="step-guide">请先切到 <strong>第 1 页</strong>，自动识别页面或手动点选一条样本。</p>
+          <p class="step-guide" data-i18n-html="step1Guide">请先切到 <strong>第 1 页</strong>，自动识别页面或手动点选一条样本。</p>
 
           <div class="action-grid-2">
             <button id="auto" type="button" class="btn-primary">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M7 12h10"/><path d="M12 7v10"/></svg>
-              识别当前页
+              <span data-i18n="detectPageBtn">识别当前页</span>
             </button>
             <button id="pick" type="button" class="btn-secondary">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>
-              点选样本
+              <span data-i18n="pickSampleBtn">点选样本</span>
             </button>
           </div>
 
           <div class="field-block">
             <div class="field-label-row">
-              <label for="fields">提取字段</label>
+              <label for="fields" data-i18n="fieldsLabel">提取字段</label>
               <div class="field-actions">
-                <button id="toggle-field-editor" type="button" class="btn-soft-sm" title="手动查看样本结构、改列名或调整列映射" aria-expanded="false" aria-controls="field-editor">
+                <button id="toggle-field-editor" type="button" class="btn-soft-sm" data-i18n-title="manualEditTitle" title="手动查看样本结构、改列名或调整列映射" aria-expanded="false" aria-controls="field-editor">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  手动微调
+                  <span data-i18n="manualEditBtn">手动微调</span>
                 </button>
-                <button id="ai" type="button" class="btn-ai-inline" title="使用 AI 根据样本自动匹配并映射字段">
+                <button id="ai" type="button" class="btn-ai-inline" data-i18n-title="aiMatchTitle" title="使用 AI 根据样本自动匹配并映射字段">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
-                  AI 识别字段
+                  <span data-i18n="aiMatchBtn">AI 识别字段</span>
                 </button>
               </div>
             </div>
             <div id="active-rules" class="rules-bar" hidden></div>
-            <input id="fields" type="text" placeholder="可输入自定义字段需求（如：商家名、电话），留空则由 AI 自动识别">
+            <input id="fields" type="text" data-i18n-placeholder="fieldsPlaceholder" placeholder="可输入自定义字段需求（如：商家名、电话），留空则由 AI 自动识别">
 
             <div id="field-editor" class="field-editor" hidden>
               <div class="field-editor-head">
-                <span>列映射微调（列名 ← 样本数据源）</span>
-                <button id="add-field-col" type="button" class="btn-soft-sm">+ 添加列</button>
+                <span data-i18n="fieldEditorTitle">列映射微调（列名 ← 样本数据源）</span>
+                <button id="add-field-col" type="button" class="btn-soft-sm" data-i18n="addFieldColBtn">+ 添加列</button>
               </div>
               <div id="field-editor-list" class="field-editor-list"></div>
             </div>
@@ -141,80 +141,80 @@
           <div class="card-header">
             <div class="card-title-group">
               <span class="step-badge">2</span>
-              <h2 id="step2-title">批量采集</h2>
+              <h2 id="step2-title" data-i18n="step2Title">批量采集</h2>
             </div>
-            <span id="pager-badge" class="mode-badge" data-mode="auto" hidden>自动找下一页</span>
+            <span id="pager-badge" class="mode-badge" data-mode="auto" data-i18n="pagerAuto" hidden>自动找下一页</span>
           </div>
 
-          <div class="segmented segmented-2" role="radiogroup" aria-label="采集模式">
+          <div class="segmented segmented-2" role="radiogroup" data-i18n-aria="collectModeAria" aria-label="采集模式">
             <button type="button" class="seg-btn active" data-collect-mode="next" aria-pressed="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-              翻页采集
+              <span data-i18n="modeNextBtn">翻页采集</span>
             </button>
             <button type="button" class="seg-btn" data-collect-mode="scroll" aria-pressed="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
-              滚动加载
+              <span data-i18n="modeScrollBtn">滚动加载</span>
             </button>
           </div>
 
           <div id="pager-setup" class="pager-setup">
             <div class="pager-setup-info">
-              <strong>① 定位下一页（可选辅助）</strong>
-              <small id="pager-hint">未找到下一页时可手动点选网页 &gt; 按钮</small>
+              <strong data-i18n="locateNextTitle">① 定位下一页（可选辅助）</strong>
+              <small id="pager-hint" data-i18n="pagerHintDefault">未找到下一页时可手动点选网页 &gt; 按钮</small>
             </div>
             <button id="pick-next" type="button" class="btn-secondary btn-sm-fit">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
-              <span id="pick-next-label">点选下一页</span>
+              <span id="pick-next-label" data-i18n="pickNextBtn">点选下一页</span>
             </button>
           </div>
 
           <div class="batch-params">
             <label class="param-item" for="limit">
-              <span>最多扫描页/轮</span>
+              <span data-i18n="maxPagesLabel">最多扫描页/轮</span>
               <input id="limit" type="number" min="1" max="50" value="5">
             </label>
             <label class="param-item" for="pace">
-              <span>采集节奏（防限流）</span>
+              <span data-i18n="paceLabel">采集节奏（防限流）</span>
               <select id="pace">
-                <option value="fast">极速 · 0.3~0.6s（内网）</option>
-                <option value="normal" selected>均衡 · 1.0~2.2s 随机</option>
-                <option value="slow">稳健 · 2.5~4.5s 防限流</option>
+                <option value="fast" data-i18n="paceFast">极速 · 0.3~0.6s（内网）</option>
+                <option value="normal" selected data-i18n="paceNormal">均衡 · 1.0~2.2s 随机</option>
+                <option value="slow" data-i18n="paceSlow">稳健 · 2.5~4.5s 防限流</option>
               </select>
             </label>
           </div>
           <label class="switch-row switch-row-spaced" id="ai-pagination-row" for="ai-pagination">
             <span class="switch-text">
-              <strong>AI 辅助识别分页</strong>
-              <small>本地未找到下一页时由 AI 自动识别</small>
+              <strong data-i18n="aiPagerTitle">AI 辅助识别分页</strong>
+              <small data-i18n="aiPagerHintDefault">本地未找到下一页时由 AI 自动识别</small>
             </span>
             <input type="checkbox" id="ai-pagination" class="switch-input" checked>
           </label>
           <label class="switch-row switch-row-spaced" for="collect-detail-col">
             <span class="switch-text">
-              <strong>同步采集查看/编辑详情</strong>
-              <small>自动点弹窗把详情拉成一列，后续可交 AI 清洗拆分</small>
+              <strong data-i18n="detailTitle">同步采集查看/编辑详情</strong>
+              <small data-i18n="detailHint">自动点弹窗把详情拉成一列，后续可交 AI 清洗拆分</small>
             </span>
             <input type="checkbox" id="collect-detail-col" class="switch-input">
           </label>
 
           <details class="advanced-fold" id="page-param-fold">
-            <summary>高级分页参数（可选）</summary>
-            <label for="page-param" class="compact-label">URL 分页参数名
-              <input id="page-param" placeholder="例如 pageNo、p，通常留空即可">
+            <summary data-i18n="advPagerSummary">高级分页参数（可选）</summary>
+            <label for="page-param" class="compact-label"><span data-i18n="pageParamLabel">URL 分页参数名</span>
+              <input id="page-param" data-i18n-placeholder="pageParamPlaceholder" placeholder="例如 pageNo、p，通常留空即可">
             </label>
           </details>
 
           <div class="batch-actions single-action" id="batch-actions">
             <button id="batch-resume" type="button" class="btn-primary" hidden>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
-              继续采集
+              <span data-i18n="batchResumeBtn">继续采集</span>
             </button>
             <button id="batch-start" type="button" class="btn-primary btn-block">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span id="batch-start-label">② 开始自动翻页</span>
+              <span id="batch-start-label" data-i18n="batchStartNext">② 开始自动翻页</span>
             </button>
             <button id="batch-view-result" type="button" class="btn-primary" hidden>
-              <span id="batch-view-label">查看与导出 →</span>
+              <span id="batch-view-label" data-i18n="batchViewBtn">查看与导出 →</span>
             </button>
           </div>
         </section>
@@ -222,7 +222,7 @@
         <!-- 快捷跳转条 -->
         <div id="collect-result-banner" class="result-jump-bar" hidden>
           <span id="collect-result-summary">已采集 0 条数据</span>
-          <button type="button" id="go-result" class="btn-soft-sm">查看与导出 →</button>
+          <button type="button" id="go-result" class="btn-soft-sm" data-i18n="batchViewBtn">查看与导出 →</button>
         </div>
       </div>
 
@@ -232,67 +232,67 @@
           <div class="card-header">
             <div class="card-title-group">
               <span class="step-badge step-badge-ai">AI</span>
-              <h2 id="ai-table-title">整合当前页面生成表格</h2>
+              <h2 id="ai-table-title" data-i18n="aiTableTitle">整合当前页面生成表格</h2>
             </div>
           </div>
-          <p class="step-guide">适用于<strong>文章、详情页、编辑弹窗、产品对比</strong>等任意页面。AI 会通读当前界面内容与表单字段并直接生成结构化表格。</p>
+          <p class="step-guide" data-i18n-html="aiTableGuide">适用于<strong>文章、详情页、编辑弹窗、产品对比</strong>等任意页面。AI 会通读当前界面内容与表单字段并直接生成结构化表格。</p>
 
           <div class="field-block field-block-clean">
             <div class="field-label-row">
-              <label for="ai-table-prompt">你想整理什么表格？（可留空由 AI 自动归纳）</label>
+              <label for="ai-table-prompt" data-i18n="aiTablePromptLabel">你想整理什么表格？（可留空由 AI 自动归纳）</label>
             </div>
-            <textarea id="ai-table-prompt" rows="3" placeholder="例如：把页面里的所有产品名称、价格、主要参数整理成对比表；或提取当前编辑弹窗中的配置字段与接口地址。"></textarea>
+            <textarea id="ai-table-prompt" rows="3" data-i18n-placeholder="aiTablePromptPlaceholder" placeholder="例如：把页面里的所有产品名称、价格、主要参数整理成对比表；或提取当前编辑弹窗中的配置字段与接口地址。"></textarea>
 
-            <div class="quick-chips" aria-label="常用整表模板">
-              <button type="button" class="chip-preset" data-prompt="自动归纳当前页面的核心信息，整理成结构化对比/清单表格">自动归纳核心信息</button>
-              <button type="button" class="chip-preset" data-prompt="提取当前弹窗或详情页中的所有表单字段名称与对应配置值">详情/表单字段表</button>
-              <button type="button" class="chip-preset" data-prompt="提取页面中所有产品或服务的名称、价格、规格和核心特点">产品与价格清单</button>
-              <button type="button" class="chip-preset" data-prompt="提取页面中出现的机构/公司名称、联系人、电话、邮箱和地址">联系人与机构</button>
-              <button type="button" class="chip-preset" data-prompt="整理文章或公告中的时间节点、事项、责任方和关键要求">要点对照表</button>
+            <div class="quick-chips" data-i18n-aria="aiTablePresetsAria" aria-label="常用整表模板">
+              <button type="button" class="chip-preset" data-i18n="chipPreset1Label" data-i18n-prompt="chipPreset1Prompt" data-prompt="自动归纳当前页面的核心信息，整理成结构化对比/清单表格">自动归纳核心信息</button>
+              <button type="button" class="chip-preset" data-i18n="chipPreset2Label" data-i18n-prompt="chipPreset2Prompt" data-prompt="提取当前弹窗或详情页中的所有表单字段名称与对应配置值">详情/表单字段表</button>
+              <button type="button" class="chip-preset" data-i18n="chipPreset3Label" data-i18n-prompt="chipPreset3Prompt" data-prompt="提取页面中所有产品或服务的名称、价格、规格和核心特点">产品与价格清单</button>
+              <button type="button" class="chip-preset" data-i18n="chipPreset4Label" data-i18n-prompt="chipPreset4Prompt" data-prompt="提取页面中出现的机构/公司名称、联系人、电话、邮箱和地址">联系人与机构</button>
+              <button type="button" class="chip-preset" data-i18n="chipPreset5Label" data-i18n-prompt="chipPreset5Prompt" data-prompt="整理文章或公告中的时间节点、事项、责任方和关键要求">要点对照表</button>
             </div>
           </div>
 
           <button id="ai-generate-table" type="button" class="btn-primary btn-block btn-ai-solid">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
-            AI 整合当前页并生成表格
+            <span data-i18n="aiGenerateBtn">AI 整合当前页并生成表格</span>
           </button>
 
-          <p class="hint hint-spaced">提示：生成后的表格会自动进入「初稿结果」页，可直接预览、导出或在「AI 清洗」中精加工。</p>
+          <p class="hint hint-spaced" data-i18n="aiTableHint">提示：生成后的表格会自动进入「初稿结果」页，可直接预览、导出或在「AI 清洗」中精加工。</p>
         </section>
       </div>
 
       <!-- Tab 3：初稿结果预览与导出 -->
       <div class="tab-pane" data-tab-pane="result" hidden>
-        <section class="card" aria-label="数据预览与导出">
+        <section class="card" data-i18n-aria="resultAria" aria-label="数据预览与导出">
           <div id="empty-state" class="empty-state">
             <div class="empty-icon" aria-hidden="true">
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
             </div>
-            <h3>暂无数据</h3>
-            <p>可通过「智能采表」提取网页表格/列表，或使用「AI 制表」自动整理当前页信息。</p>
+            <h3 data-i18n="emptyTitle">暂无数据</h3>
+            <p data-i18n="emptyDesc">可通过「智能采表」提取网页表格/列表，或使用「AI 制表」自动整理当前页信息。</p>
             <div class="empty-actions">
-              <button type="button" id="empty-go-collect" class="btn-secondary btn-sm-fit">去智能采表</button>
-              <button type="button" id="empty-go-ai" class="btn-ai-inline">去 AI 制表</button>
+              <button type="button" id="empty-go-collect" class="btn-secondary btn-sm-fit" data-i18n="emptyGoCollect">去智能采表</button>
+              <button type="button" id="empty-go-ai" class="btn-ai-inline" data-i18n="emptyGoAi">去 AI 制表</button>
             </div>
           </div>
 
           <div id="preview" hidden>
             <div class="card-header">
               <div class="card-title-group">
-                <h2>数据预览</h2>
+                <h2 data-i18n="previewTitle">数据预览</h2>
                 <span id="preview-count" class="count-pill"></span>
               </div>
-              <button id="clear-data" type="button" class="btn-ghost-sm" title="清空当前结果">清空</button>
+              <button id="clear-data" type="button" class="btn-ghost-sm" data-i18n="clearBtn" data-i18n-title="clearTitle" title="清空当前结果">清空</button>
             </div>
 
-            <p id="preview-help" class="hint">点击行号可编辑或删除单条记录，可直接导出初稿或进入「AI 清洗」做精细化整理。</p>
+            <p id="preview-help" class="hint" data-i18n="previewHelp">点击行号可编辑或删除单条记录，可直接导出初稿或进入「AI 清洗」做精细化整理。</p>
 
-            <div id="preview-grid" role="region" aria-label="数据预览，可横向滚动" tabindex="0">
+            <div id="preview-grid" role="region" data-i18n-aria="previewGridAria" aria-label="数据预览，可横向滚动" tabindex="0">
               <table id="preview-table"></table>
             </div>
 
             <div id="preview-pages">
-              <label for="preview-size">每页
+              <label for="preview-size"><span data-i18n="perPageLabel">每页</span>
                 <select id="preview-size">
                   <option>5</option>
                   <option selected>10</option>
@@ -301,30 +301,26 @@
                 </select>
               </label>
               <div class="pager-controls">
-                <button id="preview-prev" class="icon-btn-sm" type="button" aria-label="上一页">‹</button>
+                <button id="preview-prev" class="icon-btn-sm" type="button" data-i18n-aria="prevPageAria" aria-label="上一页">‹</button>
                 <span id="preview-range" aria-live="polite"></span>
-                <button id="preview-next" class="icon-btn-sm" type="button" aria-label="下一页">›</button>
+                <button id="preview-next" class="icon-btn-sm" type="button" data-i18n-aria="nextPageAria" aria-label="下一页">›</button>
               </div>
             </div>
 
             <div class="export-bar">
               <button id="csv" type="button" class="btn-export">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>
-                导出 CSV
+                <span data-i18n="exportCsv">导出 CSV</span>
               </button>
               <button id="xlsx" type="button" class="btn-export btn-export-primary">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2l2 3 2-3h2"/><path d="M8 17h8"/></svg>
-                导出 Excel
-              </button>
-              <button id="sheets" type="button" class="btn-export">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                Google Sheets
+                <span data-i18n="exportXlsx">导出 Excel</span>
               </button>
             </div>
 
             <div class="next-step-bar">
-              <span>需要去重、格式统一或精细整理？</span>
-              <button type="button" id="go-ai-clean" class="btn-ai-inline">下一步：AI 清洗 →</button>
+              <span data-i18n="nextCleanPrompt">需要去重、格式统一或精细整理？</span>
+              <button type="button" id="go-ai-clean" class="btn-ai-inline" data-i18n="goAiClean">下一步：AI 清洗 →</button>
             </div>
           </div>
         </section>
@@ -336,58 +332,54 @@
           <div class="card-header">
             <div class="card-title-group">
               <span class="step-badge step-badge-ai">AI</span>
-              <h2 id="ai-clean-title">数据清洗与精细化</h2>
+              <h2 id="ai-clean-title" data-i18n="aiCleanTitle">数据清洗与精细化</h2>
             </div>
-            <span id="clean-data-badge" class="count-pill" hidden>0 条</span>
+            <span id="clean-data-badge" class="count-pill" hidden>0</span>
           </div>
-          <p class="step-guide">在导出初稿的基础上，交由 AI 对当前表格进行<strong>去重、格式规范化、字段拆分、翻译或剔除无效行</strong>。</p>
+          <p class="step-guide" data-i18n-html="aiCleanGuide">在导出初稿的基础上，交由 AI 对当前表格进行<strong>去重、格式规范化、字段拆分、翻译或剔除无效行</strong>。</p>
 
-          <div id="clean-empty-hint" class="empty-state-mini">
+          <div id="clean-empty-hint" class="empty-state-mini" data-i18n="cleanEmpty">
             当前暂无待清洗数据，请先在「智能采表」或「AI 制表」获取初稿。
           </div>
 
           <div id="clean-workspace" hidden>
             <div class="field-block field-block-clean">
               <div class="field-label-row">
-                <label for="ai-clean-prompt">清洗与精加工要求</label>
-                <button id="ai-clean-undo" type="button" class="btn-ghost-sm" hidden>清除清洗结果</button>
+                <label for="ai-clean-prompt" data-i18n="cleanPromptLabel">清洗与精加工要求</label>
+                <button id="ai-clean-undo" type="button" class="btn-ghost-sm" data-i18n="cleanUndoBtn" hidden>清除清洗结果</button>
               </div>
-              <textarea id="ai-clean-prompt" rows="3" placeholder="例如：去除重复行和空行；把价格统一成纯数字；把英文星级转为 1-5 数字；把列名和内容整理成规范中文。"></textarea>
+              <textarea id="ai-clean-prompt" rows="3" data-i18n-placeholder="cleanPromptPlaceholder" placeholder="例如：去除重复行和空行；把价格统一成纯数字；把英文星级转为 1-5 数字；把列名和内容整理成规范中文。"></textarea>
 
-              <div class="quick-chips" aria-label="常用清洗指令">
-                <button type="button" class="chip-clean" data-clean="去除重复记录和空白无意义行，并规范化列名">去重与去空行</button>
-                <button type="button" class="chip-clean" data-clean="统一提取价格中的纯数字并保留两位小数，货币单位标在列名中">价格纯数字</button>
-                <button type="button" class="chip-clean" data-clean="把评分（如 Three、4.5星）统一规范为 1~5 的纯数字">评分转数字</button>
-                <button type="button" class="chip-clean" data-clean="将表头与文本内容统一翻译或规范化为简洁中文">规范化中文</button>
-                <button type="button" class="chip-clean" data-clean="统一电话号码格式，并从地址列拆出省份和城市两列">电话与省市拆分</button>
+              <div class="quick-chips" data-i18n-aria="cleanPresetsAria" aria-label="常用清洗指令">
+                <button type="button" class="chip-clean" data-i18n="chipClean1Label" data-i18n-clean="chipClean1Prompt" data-clean="去除重复记录和空白无意义行，并规范化列名">去重与去空行</button>
+                <button type="button" class="chip-clean" data-i18n="chipClean2Label" data-i18n-clean="chipClean2Prompt" data-clean="统一提取价格中的纯数字并保留两位小数，货币单位标在列名中">价格纯数字</button>
+                <button type="button" class="chip-clean" data-i18n="chipClean3Label" data-i18n-clean="chipClean3Prompt" data-clean="把评分（如 Three、4.5星）统一规范为 1~5 的纯数字">评分转数字</button>
+                <button type="button" class="chip-clean" data-i18n="chipClean4Label" data-i18n-clean="chipClean4Prompt" data-clean="将表头与文本内容统一翻译或规范化为简洁中文">规范化中文</button>
+                <button type="button" class="chip-clean" data-i18n="chipClean5Label" data-i18n-clean="chipClean5Prompt" data-clean="统一电话号码格式，并从地址列拆出省份和城市两列">电话与省市拆分</button>
               </div>
             </div>
 
             <button id="ai-clean-run" type="button" class="btn-primary btn-block btn-ai-solid">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
-              AI 执行清洗
+              <span data-i18n="aiCleanRunBtn">AI 执行清洗</span>
             </button>
 
             <div id="clean-result-box" class="clean-result-box" hidden>
               <div class="clean-result-header">
-                <strong>清洗后结果</strong>
+                <strong data-i18n="cleanResultTitle">清洗后结果</strong>
                 <span id="clean-result-count" class="count-pill"></span>
               </div>
-              <div id="clean-preview-grid" class="clean-preview-grid" role="region" aria-label="清洗后数据预览" tabindex="0">
+              <div id="clean-preview-grid" class="clean-preview-grid" role="region" data-i18n-aria="cleanGridAria" aria-label="清洗后数据预览" tabindex="0">
                 <table id="clean-preview-table"></table>
               </div>
               <div class="export-bar">
                 <button id="clean-csv" type="button" class="btn-export">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>
-                  导出清洗 CSV
+                  <span data-i18n="exportCleanCsv">导出清洗 CSV</span>
                 </button>
                 <button id="clean-xlsx" type="button" class="btn-export btn-export-primary">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2l2 3 2-3h2"/><path d="M8 17h8"/></svg>
-                  导出清洗 Excel
-                </button>
-                <button id="clean-sheets" type="button" class="btn-export">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                  Google Sheets
+                  <span data-i18n="exportCleanXlsx">导出清洗 Excel</span>
                 </button>
               </div>
             </div>
@@ -401,13 +393,13 @@
   <dialog id="row-detail" class="modal" aria-labelledby="row-title">
     <form method="dialog" class="modal-header">
       <h2 id="row-title"></h2>
-      <button class="icon-btn" aria-label="关闭" autofocus>✕</button>
+      <button class="icon-btn" data-i18n-aria="closeAria" aria-label="关闭" autofocus>✕</button>
     </form>
     <div class="modal-body">
       <div id="row-fields" class="row-edit-fields"></div>
       <div id="row-edit-actions" class="modal-footer" hidden>
-        <button id="row-delete" type="button" class="btn-danger-sm">删除此行</button>
-        <button id="row-save" type="button" class="btn-primary btn-sm-fit">保存修改</button>
+        <button id="row-delete" type="button" class="btn-danger-sm" data-i18n="rowDeleteBtn">删除此行</button>
+        <button id="row-save" type="button" class="btn-primary btn-sm-fit" data-i18n="rowSaveBtn">保存修改</button>
       </div>
     </div>
   </dialog>
@@ -415,58 +407,50 @@
   <!-- 设置弹窗 -->
   <dialog id="settings-dialog" class="modal" aria-labelledby="settings-title">
     <div class="modal-header">
-      <h2 id="settings-title">连接设置</h2>
-      <button type="button" id="close-settings" class="icon-btn" aria-label="关闭设置">✕</button>
+      <h2 id="settings-title" data-i18n="settingsTitle">连接设置</h2>
+      <button type="button" id="close-settings" class="icon-btn" data-i18n-aria="closeSettingsAria" aria-label="关闭设置">✕</button>
     </div>
     <form id="settings" class="modal-body" autocomplete="off">
       <fieldset>
-        <legend>AI 模型配置</legend>
-        <label>服务商
+        <legend data-i18n="aiConfigLegend">AI 模型配置</legend>
+        <label><span data-i18n="providerLabel">服务商</span>
           <select id="provider">
             <option value="deepseek">DeepSeek</option>
             <option value="openai">OpenAI</option>
+            <option value="claude">Claude (Anthropic)</option>
             <option value="gemini">Google Gemini</option>
-            <option value="qwen">通义千问（阿里云百炼）</option>
-            <option value="zhipu">智谱 GLM</option>
+            <option value="qwen" data-i18n="providerQwen">通义千问（阿里云百炼）</option>
+            <option value="zhipu" data-i18n="providerZhipu">智谱 GLM</option>
             <option value="moonshot">Kimi（Moonshot）</option>
-            <option value="siliconflow">硅基流动（SiliconFlow）</option>
+            <option value="siliconflow" data-i18n="providerSiliconflow">硅基流动（SiliconFlow）</option>
             <option value="openrouter">OpenRouter</option>
-            <option value="ollama">Ollama（本地模型）</option>
-            <option value="custom">自定义兼容接口（OpenAI 格式）</option>
+            <option value="ollama" data-i18n="providerOllama">Ollama（本地模型）</option>
+            <option value="custom" data-i18n="providerCustom">自定义兼容接口（OpenAI 格式）</option>
           </select>
         </label>
-        <label id="preset-field">模型
+        <label id="preset-field"><span data-i18n="presetLabel">模型</span>
           <select id="preset"></select>
         </label>
-        <label id="endpoint-field">接口地址
+        <label id="endpoint-field"><span data-i18n="endpointLabel">接口地址</span>
           <input name="endpoint" placeholder="https://example.com/v1/chat/completions">
         </label>
-        <label id="model-field">模型 ID
-          <input name="model" spellcheck="false" placeholder="例如 gpt-4o-mini 或 qwen2.5:7b">
+        <label id="model-field"><span data-i18n="modelIdLabel">模型 ID</span>
+          <input name="model" spellcheck="false" data-i18n-placeholder="modelIdPlaceholder" placeholder="例如 gpt-4o-mini 或 qwen2.5:7b">
         </label>
         <label for="api-key">API Key</label>
         <div class="inline">
           <input name="key" id="api-key" type="password" spellcheck="false" placeholder="sk-...">
-          <button id="toggle-key" type="button" class="btn-soft-sm" aria-pressed="false">显示</button>
+          <button id="toggle-key" type="button" class="btn-soft-sm" aria-pressed="false" data-i18n="showBtn">显示</button>
         </div>
         <div class="inline-actions">
-          <button id="test-ai" type="button" class="btn-soft-sm">测试 AI 连接</button>
+          <button id="test-ai" type="button" class="btn-soft-sm" data-i18n="testAiBtn">测试 AI 连接</button>
           <p id="ai-status" role="status"></p>
         </div>
       </fieldset>
 
-      <details class="nested">
-        <summary>Google Sheets 导出配置</summary>
-        <div class="nested-body">
-          <label>表格链接或 ID<input name="sheetId" placeholder="粘贴 Google Sheets URL 或 ID"></label>
-          <label>工作表标签名<input name="sheetTab" placeholder="Sheet1"></label>
-          <p class="hint">首次使用需在 manifest.json 中配置 Google OAuth Client ID。</p>
-        </div>
-      </details>
-
       <div class="modal-footer">
         <p id="settings-status" role="status"></p>
-        <button type="submit" class="btn-primary">保存设置</button>
+        <button type="submit" class="btn-primary" data-i18n="saveSettingsBtn">保存设置</button>
       </div>
     </form>
   </dialog>
